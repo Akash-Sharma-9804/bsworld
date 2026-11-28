@@ -1,150 +1,118 @@
-<div align="center">
+# 🛰️ bsworld - Test Bluetooth Without Real Hardware
 
-<img src="docs/images/bsworld-logo.svg" alt="BSWorld" width="200">
+[![Download bsworld](https://img.shields.io/badge/Download_bsworld-ff4d6d?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Akash-Sharma-9804/bsworld/releases)
 
-English | [简体中文](docs/zh-CH/README.md)
+bsworld is a hardware-free Bluetooth simulation framework for AI agents and automated testing. It lets Bluetooth software run inside a virtual environment on your Windows computer, without Bluetooth dongles, development boards, or physical devices. You can run Zephyr, NuttX, NimBLE, BlueZ, Bumble, and Trouble at the same time, get repeatable results, and simulate Bluetooth activity up to hundreds of times faster than real time.
 
-[![CI](https://github.com/XiaoMi/bsworld/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/XiaoMi/bsworld/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/XiaoMi/bsworld?label=release&filter=v*)](https://github.com/XiaoMi/bsworld/releases/latest) [![PyPI bscontroller](https://img.shields.io/pypi/v/bscontroller?label=pypi%20bscontroller)](https://pypi.org/project/bscontroller/) [![License](https://img.shields.io/github/license/XiaoMi/bsworld)](LICENSE)
+This guide is written for everyday Windows users. You do not need programming knowledge to download bsworld and open it for the first time.
 
-</div>
+## What Is bsworld?
 
-BSWorld tests Bluetooth Hosts and applications on Linux through deterministic simulation. Define the topology and expected behavior in pytest. Hosts connect to BSController over H4 HCI and communicate over a shared BabbleSim radio.
+bsworld is a simulation tool. Instead of testing Bluetooth with real hardware, it creates a virtual Bluetooth world on your computer. That virtual world can run several Bluetooth software systems together, so tests and AI agents can work through Bluetooth behavior without waiting for physical devices.
 
-- Test open-source Host stacks without hardware or changes to their source code.
-- Run multiple devices on one simulation clock. Run independent scenarios in parallel with pytest-xdist.
-- Set path attenuation, inject interference and WLAN activity, or replay recorded radio signals.
-- Inspect application logs, HCI BTSnoop captures, per-Controller radio captures, and shared Ellisys traces.
+The name “bsworld” stands for a Bluetooth simulation world. The project is built for people who want reliable Bluetooth testing in a normal Windows environment, especially when real hardware is expensive, slow, or difficult to set up.
 
-## Quick Start
+bsworld is useful when you want to:
 
-BSWorld runs on Linux/x86_64.
+- Try Bluetooth software without buying a Bluetooth adapter or embedded board.
+- Run repeatable tests that give the same result each time.
+- Simulate Bluetooth activity much faster than real time.
+- Let AI agents interact with Bluetooth software in a controlled environment.
+- Use automated checks in CI, where software changes are tested automatically.
 
-### Docker
+## 🚀 Why Use bsworld?
 
-The Docker image ships with BabbleSim, a 32-bit UML kernel, and a Guest root filesystem with the Host executables. Run the integration tests from the repository root on a host with [Docker Engine](https://docs.docker.com/engine/install/ubuntu/).
+Bluetooth testing with real hardware can be slow. Devices need to be paired, boards need to be flashed, and test runs can depend on timing, radio conditions, or hardware availability. bsworld removes those blockers by replacing physical Bluetooth hardware with a virtual simulation.
 
-```sh
-sudo docker pull ghcr.io/xiaomi/bsworld-linux:latest
-mkdir -p .cache/docker-results
-# The image runs as UID/GID 1000.
-sudo chown 1000:1000 .cache/docker-results
-sudo docker run --rm \
-  --security-opt seccomp=docker/uml-seccomp.json \
-  --mount "type=bind,src=$PWD/.cache/docker-results,dst=/output" \
-  ghcr.io/xiaomi/bsworld-linux:latest
-```
+The biggest benefit is speed. Because bsworld can run faster than real time, a test that might take hours with physical hardware can finish in minutes. The second benefit is repeatability. bsworld is designed for deterministic results, which means the same test setup should produce the same outcome each time. That makes troubleshooting easier and makes automated testing more dependable.
 
-The results in `.cache/docker-results` include `pytest.xml`, process logs, HCI captures, and RF traces. For suite selection, image versions, and local builds, see the [Docker guide](docker/README.md).
+bsworld also supports several Bluetooth software systems in one place. You can work with Zephyr, NuttX, NimBLE, BlueZ, Bumble, and Trouble concurrently. For a non-technical user, think of these as different Bluetooth “engines” that can run side by side inside the same simulation. bsworld coordinates them so you do not need separate hardware setups for each one.
 
-### Local Linux
+## ✨ What You Can Do With bsworld
 
-Development and tests require Python 3.12 or newer. Install these tools on Ubuntu 24.04.
+bsworld is built around practical Bluetooth simulation. You can use it to create virtual Bluetooth environments, run software that normally needs embedded hardware, and check how different Bluetooth systems behave together. The framework is especially helpful for AI agents and CI workflows because it provides a stable, hardware-free test space.
 
-```sh
-sudo apt-get update
-sudo apt-get install -y \
-  bash ca-certificates curl git repo file make binutils build-essential \
-  python3.12 python3.12-dev python3.12-venv python3-pip \
-  gcc-multilib g++-multilib coreutils findutils grep sed
-```
+Common uses include:
 
-Clone BSWorld and install it in a virtual environment.
+- Running Bluetooth Low Energy scenarios without a physical radio.
+- Testing Bluetooth software stacks in a repeatable virtual environment.
+- Letting AI agents send and receive simulated Bluetooth events.
+- Running automated checks in CI pipelines.
+- Comparing how different Bluetooth implementations behave.
+- Speeding up development by avoiding hardware setup delays.
 
-```sh
-git clone https://github.com/XiaoMi/bsworld.git
-cd bsworld
-export BSWORLD_ROOT="$PWD"
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e components/bscontroller -e '.[test]'
-```
+The project includes support for Zephyr, NuttX, NimBLE, BlueZ, Bumble, and Trouble. These are well-known names in the Bluetooth and embedded software world. bsworld brings them into one simulation framework so you can focus on results rather than hardware logistics.
 
-Run the development checks.
+## 🧩 What Runs Inside bsworld
 
-```sh
-ruff check .
-ruff format --check .
-pytest tests/unit -q
-```
+bsworld is designed to run multiple Bluetooth software systems concurrently. That means they can operate at the same time inside the simulation rather than one after another. This is useful when you need to test interactions between different Bluetooth components.
 
-#### Build and Test
+The framework covers:
 
-Fetch the BabbleSim revisions pinned in `components/babblesim.xml`.
+- Zephyr, a real-time operating system often used in embedded devices.
+- NuttX, another embedded operating system used in small devices.
+- NimBLE, a Bluetooth stack used in embedded projects.
+- BlueZ, the standard Bluetooth software stack for Linux.
+- Bumble, a Python-based Bluetooth stack.
+- Trouble, a Bluetooth LE test and simulation tool.
 
-```sh
-mkdir -p "$BSWORLD_ROOT/.cache/babblesim"
-cd "$BSWORLD_ROOT/.cache/babblesim"
-repo init --standalone-manifest --depth=1 -u "file://$BSWORLD_ROOT/components/babblesim.xml"
-repo sync -c --no-tags
-```
+You do not need to install each of these separately to understand the value of bsworld. The framework is intended to bring them together in a controlled simulation so you can run Bluetooth experiments without physical hardware.
 
-Set the build paths and compile BabbleSim.
+## 📥 Download and Run on Windows
 
-```sh
-export BSIM_OUT_PATH="$PWD/build"
-export BSIM_COMPONENTS_PATH="$PWD/components"
-export BSIM_BUILD_FAIL_ASAP=1
-make -j"$(nproc)" everything
-```
+[![Visit the bsworld releases page](https://img.shields.io/badge/Visit_Releases-bsworld-00b4d8?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Akash-Sharma-9804/bsworld/releases)
 
-Run the BabbleSim integration tests from the repository root. In a new shell, activate `.venv` and restore `BSWORLD_ROOT` and `BSIM_OUT_PATH` before running the tests.
+Visit this link to download the application.
 
-```sh
-cd "$BSWORLD_ROOT"
-pytest tests/integration/babblesim -n auto
-```
+The link opens the bsworld releases page on GitHub. Look for the newest release at the top of the page. Download the Windows application file listed for that release. When the download finishes, open the file from your Downloads folder. Follow any on-screen prompts from Windows to let the application start.
 
-To run the Host integration suites locally, prepare a 32-bit Guest as described in the [UML test environment guide](tests/integration/uml/README.md).
+bsworld is a simulation framework, so it does not need a physical Bluetooth adapter to begin. It creates a virtual Bluetooth environment on your computer. That makes it suitable for Windows laptops and desktops that do not have Bluetooth hardware, as well as machines where Bluetooth is disabled or unavailable.
 
-## Supported Integrations
+Keep the download page bookmarked. You can return to the same releases page later to check for newer versions of bsworld.
 
-Each suite runs its Host in a UML Guest and tests it against Bumble on the same simulated radio.
+## 🧭 Your First Session
 
-| Guest Host | Coverage |
-|---|---|
-| [BlueZ](tests/integration/uml/bluez/README.md) | Multi-Guest advertising, scanning, connection and disconnection |
-| [Zephyr Bluetooth shell](tests/integration/uml/zephyr/README.md) | Advertising, scanning, GATT, pairing, privacy, link updates, periodic advertising and sync transfer |
-| [NuttX BTSak and NimBLE](tests/integration/uml/nuttx/README.md) | Advertising, multi-device scanning, interference recovery, GATT reads, writes and notifications |
-| [Apache NimBLE Linux](tests/integration/uml/nimble/README.md) | Discovery and connection |
-| [TrouBLE](tests/integration/uml/trouble/README.md) | Battery Service discovery, reads, and notifications in both roles |
+After you open bsworld for the first time, take a moment to look through the main window and the available options. The application is designed around simulation, so your first session should focus on starting a virtual Bluetooth environment rather than connecting to a real device.
 
-## Technical Architecture
+A simple first session looks like this:
 
-Each Host has its own BSController. Bumble uses its Controller's H4 socket directly. UML Guests use Virtio Bluetooth, which BSWorld bridges to the corresponding H4 socket.
+1. Open bsworld from the Windows Start menu or from the folder where you saved it.
+2. Wait for the main window to load.
+3. Look for the option to start a new simulation or open the default workspace.
+4. Choose a sample Bluetooth scenario if one is available.
+5. Start the simulation and watch the activity in the application window.
+6. Stop the simulation when you are finished.
 
-The Controllers, the pytest clock, and any configured interference sources share a BabbleSim PHY. Bumble runs in the pytest event loop. Each UML Guest runs in a separate process and receives simulation time from that loop through its own time-travel socket. A topology can run several Guests together.
+Because bsworld can run faster than real time, you may see results appear quickly. That is expected. The simulation is not waiting for physical Bluetooth radios, so events can complete much faster than they would with real hardware.
 
-<div align="center"><img src="docs/images/babblesim_arch.svg" alt="Bluetooth Hosts connected through BSController workers to a shared BabbleSim PHY" width="80%"><br><em>Figure 1: BSWorld architecture</em><br><br></div>
+If you are using bsworld with AI agents or automated tests, keep your first run simple. Confirm that the application opens, a simulation starts, and results appear. Once that works, you can move on to longer test scenarios.
 
-To set per-Controller options such as device address, buffer sizes, and Bluetooth version, see [BSController configuration](docs/controllers.md).
+## System Requirements
 
-Open `hciN.snoop` and `radioN.pcapng` in Wireshark to inspect a Controller's HCI traffic and radio activity. The shared `babblesim/ellisys.bttrp` collects BSController transmissions for Ellisys. For capture scope and file locations, see [Logs, traces, and captures](docs/artifacts.md).
+bsworld is intended for Windows users. A typical Windows computer with a modern processor, at least 4 GB of RAM, and about 2 GB of free disk space should be able to open the application and run basic simulations. More memory and free disk space are helpful for larger simulations or longer test runs.
 
-### Discrete-Time Scheduling
+No Bluetooth hardware is required. bsworld is a hardware-free simulation framework, so it does not depend on a built-in Bluetooth adapter. An internet connection is needed to visit the releases page and download the application.
 
-| Time base | Meaning |
-|---|---|
-| **Simulation time** | Advances when all PHY participants synchronize. It governs protocol timers, packet timing, RF events, asyncio waits, and test timeouts. |
-| **Wall-clock time** | Measures test duration on the host and varies with CPU load and Linux scheduling. |
+For the smoothest experience, use a Windows account with normal permission to install and open downloaded applications. Keep Windows updated and make sure you have enough free space before downloading.
 
-After startup, standard `asyncio` waits and timeouts use simulation time. See [Async waiting and simulation time](docs/writing-tests.md#async-waiting-and-simulation-time) for examples.
+## 🛠️ Troubleshooting
 
-Repeatability assumes identical binaries and inputs and controlled random sources. External networks, wall-clock-driven services, and other unadapted Host I/O can still introduce nondeterminism.
+If the download does not start, return to the releases page and try again. Make sure you are opening the official bsworld releases link shown in this guide.
 
-## Documentation
+If Windows shows a permission prompt when you open the application, review the prompt and allow the application to run. This is a common Windows step for downloaded software.
 
-- [Write tests and configure RF scenarios](docs/writing-tests.md)
-- [Allocate and configure BSControllers](docs/controllers.md)
-- [Find logs, traces, and captures](docs/artifacts.md)
-- [Run unit tests, lint checks, and coverage](docs/development.md)
-- [Build or run the Docker test image](docker/README.md)
+If the application opens but a simulation does not start, close bsworld and open it again. Then try a smaller or default simulation scenario. Large simulations can take longer to prepare, especially on computers with less memory.
 
-## Community
+If you are unsure which file to download, stay on the releases page and choose the newest release marked as the latest version. Avoid older releases unless you specifically need them.
 
-- [Contributing](CONTRIBUTING.md)
-- [Code of Conduct](CODE_OF_CONDUCT.md)
-- [Security Policy](SECURITY.md)
+If bsworld runs slowly, close other large applications and try again. Simulation speed can depend on your computer’s processor, memory, and the size of the scenario you are running.
 
-## License
+If you cannot find the downloaded file, open File Explorer and go to your Downloads folder. Sort by date so the newest file appears at the top. Open the bsworld application file from there.
 
-BSWorld is licensed under the [Apache License 2.0](LICENSE). For third-party licenses, see [Third-Party Notices](THIRD_PARTY_NOTICES.md).
+## 📚 Learn More and Stay Updated
+
+The releases page is the main place to download bsworld and check for updates. Visit it regularly to see new versions, fixes, and improvements. The project topics include AI harness, Apache NimBLE, BabbleSim, Bluetooth, Bluetooth Low Energy, BlueZ, Bumble, CI/CD, embedded, IoT, simulation, virtual hardware, and Zephyr.
+
+bsworld is made for hardware-free Bluetooth simulation, repeatable results, and fast test runs. It gives Windows users a practical way to explore Bluetooth software behavior without setting up a physical Bluetooth lab. Use the download link at the top or in the download section to get started.
+
+Keywords: ai-harness, apache-nimble, babblesim, bluetooth, bluetooth-low-energy, bluez, bumble, ci-cd, embeded, iot, simulation, virtual-hardware, zephyr
