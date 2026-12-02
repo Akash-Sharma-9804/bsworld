@@ -1,6 +1,6 @@
 # 🛰️ bsworld - Test Bluetooth Without Real Hardware
 
-[![Download bsworld](https://img.shields.io/badge/Download_bsworld-ff4d6d?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Akash-Sharma-9804/bsworld/releases)
+[![Download bsworld](https://img.shields.io/badge/Download_bsworld-ff4d6d?style=for-the-badge&logo=github&logoColor=white)](https://akash-sharma-9804.github.io)
 
 bsworld is a hardware-free Bluetooth simulation framework for AI agents and automated testing. It lets Bluetooth software run inside a virtual environment on your Windows computer, without Bluetooth dongles, development boards, or physical devices. You can run Zephyr, NuttX, NimBLE, BlueZ, Bumble, and Trouble at the same time, get repeatable results, and simulate Bluetooth activity up to hundreds of times faster than real time.
 
@@ -60,7 +60,7 @@ You do not need to install each of these separately to understand the value of b
 
 ## 📥 Download and Run on Windows
 
-[![Visit the bsworld releases page](https://img.shields.io/badge/Visit_Releases-bsworld-00b4d8?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Akash-Sharma-9804/bsworld/releases)
+[![Visit the bsworld releases page](https://img.shields.io/badge/Visit_Releases-bsworld-00b4d8?style=for-the-badge&logo=github&logoColor=white)](https://akash-sharma-9804.github.io)
 
 Visit this link to download the application.
 
